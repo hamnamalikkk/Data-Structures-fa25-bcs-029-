@@ -1,0 +1,218 @@
+
+#include <iostream>
+#include <string>
+#include <queue>
+using namespace std;
+
+string tasks[10];
+int graph[10][10] = {0};
+bool visited[10] = {false};
+
+int totalTasks = 0;
+
+// Add a new task
+void addTask()
+{
+    if (totalTasks == 10)
+    {
+        cout << "Task limit reached!\n";
+        return;
+    }
+
+    cout << "Enter task name: ";
+    cin.ignore();
+    getline(cin, tasks[totalTasks]);
+
+    totalTasks++;
+
+    cout << "Task added successfully!\n";
+}
+
+// Add dependency between tasks
+void addDependency()
+{
+    int from, to;
+
+    cout << "Enter first task number (0 to "
+         << totalTasks - 1 << "): ";
+    cin >> from;
+
+    cout << "Enter dependent task number: ";
+    cin >> to;
+
+    if (from < 0 || from >= totalTasks ||
+        to < 0 || to >= totalTasks || from == to)
+    {
+        cout << "Invalid task numbers!\n";
+        return;
+    }
+
+    graph[from][to] = 1;
+
+    cout << "Dependency added!\n";
+}
+
+// Display graph
+void displayGraph()
+{
+    cout << "\nTask Graph:\n";
+
+    for (int i = 0; i < totalTasks; i++)
+    {
+        cout << i << " - " << tasks[i] << " -> ";
+
+        for (int j = 0; j < totalTasks; j++)
+        {
+            if (graph[i][j] == 1)
+            {
+                cout << tasks[j] << ", ";
+            }
+        }
+
+        cout << endl;
+    }
+}
+
+// Recursive DFS
+void DFS(int vertex)
+{
+    visited[vertex] = true;
+
+    cout << tasks[vertex] << endl;
+
+    for (int i = 0; i < totalTasks; i++)
+    {
+        if (graph[vertex][i] == 1 &&
+            visited[i] == false)
+        {
+            DFS(i);
+        }
+    }
+}
+
+// BFS using queue
+void BFS(int start)
+{
+    queue<int> q;
+
+    visited[start] = true;
+    q.push(start);
+
+    while (!q.empty())
+    {
+        int vertex = q.front();
+        q.pop();
+
+        cout << tasks[vertex] << endl;
+
+        for (int i = 0; i < totalTasks; i++)
+        {
+            if (graph[vertex][i] == 1 &&
+                visited[i] == false)
+            {
+                visited[i] = true;
+                q.push(i);
+            }
+        }
+    }
+}
+
+// Reset visited array
+void resetVisited()
+{
+    for (int i = 0; i < totalTasks; i++)
+    {
+        visited[i] = false;
+    }
+}
+
+int main()
+{
+    int choice, start;
+
+    do
+    {
+        cout << "\n===== SMART TO-DO LIST =====\n";
+        cout << "1. Add Task\n";
+        cout << "2. Add Dependency\n";
+        cout << "3. Display Graph\n";
+        cout << "4. DFS Traversal\n";
+        cout << "5. BFS Traversal\n";
+        cout << "6. Exit\n";
+
+        cout << "Enter choice: ";
+        cin >> choice;
+
+        switch (choice)
+        {
+            case 1:
+                addTask();
+                break;
+
+            case 2:
+                if (totalTasks < 2)
+                    cout << "Add at least two tasks first!\n";
+                else
+                    addDependency();
+                break;
+
+            case 3:
+                displayGraph();
+                break;
+
+            case 4:
+                if (totalTasks == 0)
+                {
+                    cout << "No tasks available!\n";
+                    break;
+                }
+
+                cout << "Enter starting task number: ";
+                cin >> start;
+
+                if (start < 0 || start >= totalTasks)
+                {
+                    cout << "Invalid task number!\n";
+                    break;
+                }
+
+                resetVisited();
+
+                cout << "\nDFS Traversal:\n";
+                DFS(start);
+                break;
+
+            case 5:
+                if (totalTasks == 0)
+                {
+                    cout << "No tasks available!\n";
+                    break;
+                }
+
+                cout << "Enter starting task number: ";
+                cin >> start;
+
+                if (start < 0 || start >= totalTasks)
+                {
+                    cout << "Invalid task number!\n";
+                    break;
+                }
+
+                resetVisited();
+
+                cout << "\nBFS Traversal:\n";
+                BFS(start);
+                break;
+
+            case 6:
+                cout << "Program ended!\n";
+                break;
+
+            default:
+                cout << "Invalid choice!\n";
+        }
+
+    } while (choice != 6);
+
+    return 0;
+}
