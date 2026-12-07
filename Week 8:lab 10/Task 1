@@ -1,0 +1,156 @@
+
+#include <iostream>
+#include <string>
+using namespace std;
+
+struct Patient
+{
+    int id;
+    string name;
+    int age;
+    string disease;
+    int priority;
+};
+
+Patient pq[100];
+int n = 0;
+
+// Function to insert patient
+void enqueue(Patient p)
+{
+    int i = n - 1;
+
+    // Move lower priority patients forward
+    while (i >= 0 && pq[i].priority > p.priority)
+    {
+        pq[i + 1] = pq[i];
+        i--;
+    }
+
+    pq[i + 1] = p;
+    n++;
+
+    cout << "\nPatient Registered Successfully!\n";
+}
+
+// Function to treat patient
+void dequeue()
+{
+    if (n == 0)
+    {
+        cout << "\nNo patients available!\n";
+        return;
+    }
+
+    cout << "\nPatient Being Treated:\n";
+    cout << "ID: " << pq[0].id << endl;
+    cout << "Name: " << pq[0].name << endl;
+    cout << "Age: " << pq[0].age << endl;
+    cout << "Disease: " << pq[0].disease << endl;
+
+    // Shift remaining patients
+    for (int i = 0; i < n - 1; i++)
+    {
+        pq[i] = pq[i + 1];
+    }
+
+    n--;
+}
+
+// Function to display patients
+void display()
+{
+    if (n == 0)
+    {
+        cout << "\nNo patients registered!\n";
+        return;
+    }
+
+    cout << "\n----- Patient Waiting List -----\n";
+
+    for (int i = 0; i < n; i++)
+    {
+        cout << "\nPatient ID: " << pq[i].id;
+        cout << "\nName: " << pq[i].name;
+        cout << "\nAge: " << pq[i].age;
+        cout << "\nDisease: " << pq[i].disease;
+        cout << "\nPriority: " << pq[i].priority << endl;
+    }
+}
+
+int main()
+{
+    int choice;
+
+    do
+    {
+        cout << "\n===== HOSPITAL REGISTRATION SYSTEM =====";
+        cout << "\n1. Register Patient";
+        cout << "\n2. Treat Patient";
+        cout << "\n3. Display Waiting List";
+        cout << "\n4. Exit";
+
+        cout << "\nEnter your choice: ";
+        cin >> choice;
+
+        if (choice == 1)
+        {
+            Patient p;
+
+            cout << "\nEnter Patient ID: ";
+            cin >> p.id;
+
+            cout << "Enter Patient Name: ";
+            cin.ignore();
+            getline(cin, p.name);
+
+            cout << "Enter Patient Age: ";
+            cin >> p.age;
+
+            cout << "Enter Disease: ";
+            cin.ignore();
+            getline(cin, p.disease);
+
+            cout << "\nSelect Patient Condition:";
+            cout << "\n1. Critical";
+            cout << "\n2. Serious";
+            cout << "\n3. Normal";
+            cout << "\n4. Minor";
+
+            cout << "\nEnter Priority: ";
+            cin >> p.priority;
+
+            if (p.priority < 1 || p.priority > 4)
+            {
+                cout << "\nInvalid Priority!\n";
+            }
+            else
+            {
+                enqueue(p);
+            }
+        }
+
+        else if (choice == 2)
+        {
+            dequeue();
+        }
+
+        else if (choice == 3)
+        {
+            display();
+        }
+
+        else if (choice == 4)
+        {
+            cout << "\nExiting Hospital System...\n";
+        }
+
+        else
+        {
+            cout << "\nInvalid Choice!\n";
+        }
+
+    } while (choice != 4);
+
+    return 0;
+}
