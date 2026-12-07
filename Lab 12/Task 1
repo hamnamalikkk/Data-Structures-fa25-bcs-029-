@@ -1,0 +1,115 @@
+
+#include <iostream>
+#include <algorithm>
+#include <string>
+using namespace std;
+
+struct Edge
+{
+    int source;
+    int destination;
+    int weight;
+};
+
+string tasks[5] = {
+    "Research",
+    "Planning",
+    "Coding",
+    "Testing",
+    "Submission"
+};
+
+Edge edges[10];
+int parent[5];
+
+int edgeCount = 7;
+
+// Find parent of a vertex
+int findParent(int vertex)
+{
+    if (parent[vertex] == vertex)
+        return vertex;
+
+    return findParent(parent[vertex]);
+}
+
+// Union two sets
+void unionSet(int u, int v)
+{
+    int parentU = findParent(u);
+    int parentV = findParent(v);
+
+    parent[parentU] = parentV;
+}
+
+// Kruskal's MST algorithm
+void Kruskal()
+{
+    // Sort edges according to weight
+    sort(edges, edges + edgeCount,
+         [](Edge a, Edge b)
+         {
+             return a.weight < b.weight;
+         });
+
+    // Initially every vertex is separate
+    for (int i = 0; i < 5; i++)
+    {
+        parent[i] = i;
+    }
+
+    int totalCost = 0;
+    int selectedEdges = 0;
+
+    cout << "\nMinimum Spanning Tree:\n";
+
+    for (int i = 0; i < edgeCount; i++)
+    {
+        int u = edges[i].source;
+        int v = edges[i].destination;
+
+        // Check whether edge creates a cycle
+        if (findParent(u) != findParent(v))
+        {
+            unionSet(u, v);
+
+            cout << tasks[u] << " -- "
+                 << tasks[v]
+                 << " : " << edges[i].weight << endl;
+
+            totalCost += edges[i].weight;
+            selectedEdges++;
+        }
+
+        if (selectedEdges == 4)
+            break;
+    }
+
+    if (selectedEdges != 4)
+    {
+        cout << "Graph is disconnected. MST not possible!\n";
+        return;
+    }
+
+    cout << "\nMinimum Total Cost: "
+         << totalCost << endl;
+}
+
+int main()
+{
+    // Define graph edges
+    edges[0] = {0, 1, 4};
+    edges[1] = {0, 2, 3};
+    edges[2] = {1, 2, 1};
+    edges[3] = {1, 3, 2};
+    edges[4] = {2, 3, 4};
+    edges[5] = {2, 4, 5};
+    edges[6] = {3, 4, 6};
+
+    cout << "SMART TO-DO LIST PROJECT";
+    cout << "\nKruskal's MST Algorithm\n";
+
+    Kruskal();
+
+    return 0;
+}
