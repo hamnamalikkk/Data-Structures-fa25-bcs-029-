@@ -1,0 +1,89 @@
+#include <iostream>
+using namespace std;
+
+struct Node
+{
+    int data;
+    Node* next;
+};
+
+Node* head = NULL;
+
+// Insert Node
+void insert(int value)
+{
+    Node* newNode = new Node;
+    newNode->data = value;
+    newNode->next = NULL;
+
+    if (head == NULL)
+        head = newNode;
+    else
+    {
+        Node* temp = head;
+
+        while (temp->next != NULL)
+            temp = temp->next;
+
+        temp->next = newNode;
+    }
+}
+
+// Selection Sort
+void selectionSort()
+{
+    Node* current = head;
+
+    while (current != NULL)
+    {
+        Node* minNode = current;
+        Node* temp = current->next;
+
+        while (temp != NULL)
+        {
+            if (temp->data < minNode->data)
+                minNode = temp;
+
+            temp = temp->next;
+        }
+
+        int value = current->data;
+        current->data = minNode->data;
+        minNode->data = value;
+
+        current = current->next;
+    }
+}
+
+// Display
+void display()
+{
+    Node* temp = head;
+
+    while (temp != NULL)
+    {
+        cout << temp->data << " -> ";
+        temp = temp->next;
+    }
+
+    cout << "NULL";
+}
+
+int main()
+{
+    insert(50);
+    insert(20);
+    insert(40);
+    insert(10);
+    insert(30);
+
+    cout << "Before Sorting: ";
+    display();
+
+    selectionSort();
+
+    cout << "\nAfter Sorting: ";
+    display();
+
+    return 0;
+}
