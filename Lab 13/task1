@@ -1,0 +1,103 @@
+
+#include <iostream>
+using namespace std;
+
+const int SIZE = 10;
+
+struct Node
+{
+    int data;
+    Node* next;
+};
+
+Node* table[SIZE] = {NULL};
+
+// Hash Function
+int hashFunction(int key)
+{
+    return key % SIZE;
+}
+
+// Insert Function
+void insert(int key)
+{
+    int index = hashFunction(key);
+
+    Node* newNode = new Node;
+    newNode->data = key;
+    newNode->next = table[index];
+
+    table[index] = newNode;
+}
+
+// Deletion Function
+void deletion(int key)
+{
+    int index = hashFunction(key);
+
+    Node* current = table[index];
+    Node* previous = NULL;
+
+    while (current != NULL)
+    {
+        if (current->data == key)
+        {
+            if (previous == NULL)
+                table[index] = current->next;
+            else
+                previous->next = current->next;
+
+            delete current;
+
+            cout << "Element deleted successfully.\n";
+            return;
+        }
+
+        previous = current;
+        current = current->next;
+    }
+
+    cout << "Element not found.\n";
+}
+
+// Display Function
+void display()
+{
+    for (int i = 0; i < SIZE; i++)
+    {
+        cout << i << " : ";
+
+        Node* temp = table[i];
+
+        while (temp != NULL)
+        {
+            cout << temp->data << " -> ";
+            temp = temp->next;
+        }
+
+        cout << "NULL\n";
+    }
+}
+
+int main()
+{
+    insert(10);
+    insert(20);
+    insert(15);
+    insert(25);
+    insert(30);
+
+    cout << "Hash Table Before Deletion:\n";
+    display();
+
+    int key;
+    cout << "\nEnter value to delete: ";
+    cin >> key;
+
+    deletion(key);
+
+    cout << "\nHash Table After Deletion:\n";
+    display();
+
+    return 0;
+}
